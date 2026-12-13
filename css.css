@@ -1,0 +1,402 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: antiquewhite;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+
+.box {
+    width: 800px;
+    height: 500px;
+    border-radius: 59px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid black;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+}
+
+.cart-title {
+    position: absolute;
+    top: 15px;
+    left: 51.5%;
+    transform: translateX(-50%);
+    z-index: 3;
+    margin: 0;
+    padding: 4px 12px;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 49px;
+    color: #ffd700;
+    background: transparent;
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    text-align: center;
+    text-shadow:
+        0 0 6px #d4af37,
+        0 0 12px #b8860b;
+    animation: neonGold 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonGold {
+    from {
+        border-color: #d4af37;
+        box-shadow:
+            0 0 6px #d4af37,
+            0 0 12px #b8860b,
+            inset 0 0 6px #b8860b;
+        text-shadow:
+            0 0 6px #d4af37,
+            0 0 12px #b8860b;
+    }
+    to {
+        border-color: #ffd700;
+        box-shadow:
+            0 0 14px #ffd700,
+            0 0 28px #daa520,
+            inset 0 0 10px #daa520;
+        text-shadow:
+            0 0 10px #ffd700,
+            0 0 20px #daa520;
+    }
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    will-change: opacity;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8.5px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ---------- ردیف اول ---------- */
+.cod {
+    position: absolute;
+    z-index: 2;
+    top: 160px;
+    margin-left: 240px;
+    transform: translateX(-50%);
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
+    width: 170px;
+    height: 35px;
+    border: 2px solid black;
+    border-radius: 18px;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 22px;
+    text-align: center;
+}
+
+.asm {
+    position: absolute;
+    z-index: 2;
+    top: 160px;
+    margin-left: 608px;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 35px;
+    border: 2px solid black;
+    border-radius: 18px;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
+    font-size: 22px;
+}
+
+/* ---------- دکمه جایگذاری ---------- */
+.paste-btn {
+    position: absolute;
+    z-index: 2;
+    top: 160px;
+    margin-left: 395px;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 35px;
+    padding: 5px 10px;
+    border: 1px solid white;
+    color: goldenrod;
+    background: black;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.paste-btn:hover {
+    border-color: gold;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    transform: translateX(-50%) scale(1.05);
+}
+
+.paste-btn:active {
+    transform: translateX(-50%) scale(0.9);
+}
+
+.paste-btn.success {
+    background: #2e7d32;
+    color: white;
+    border-color: #2e7d32;
+    font-size: 20px;
+}
+
+.paste-btn.error {
+    background: #b71c1c;
+    color: white;
+    border-color: #b71c1c;
+}
+
+/* ---------- ردیف دوم ---------- */
+.tel {
+    position: absolute;
+    z-index: 2;
+    top: 270px;
+    margin-left: 240px;
+    transform: translateX(-50%);
+    width: 170px;
+    height: 35px;
+    border: 2px solid black;
+    border-radius: 18px;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
+    font-size: 20px;
+    text-align: left;
+}
+
+.te {
+    position: absolute;
+    z-index: 2;
+    top: 230px;
+    margin-left: 408px;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 35px;
+    border: 2px solid black;
+    border-radius: 18px;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
+    font-size: 20px;
+    text-align: center;
+}
+
+.sel {
+    position: absolute;
+    z-index: 2;
+    top: 270px;
+    margin-left: 608px;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 45px;
+    border: 2px solid black;
+    border-radius: 18px;
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
+    font-size: 20px;
+}
+
+/* ---------- پیام خطای شماره تلفن ---------- */
+.phone-error {
+    position: absolute;
+    z-index: 3;
+    top: 312px;
+    margin-left: 240px;
+    transform: translateX(-50%);
+    color: red;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    direction: rtl;
+    white-space: nowrap;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+}
+
+.phone-error.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ---------- افکت‌های هاور و فوکوس ---------- */
+.cod:hover, .asm:hover, .tel:hover, .te:hover, .sel:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    transform: translateX(-50%) scale(1.08);
+}
+
+.cod:focus, .asm:focus, .tel:focus, .te:focus, .sel:focus {
+    outline: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    transform: translateX(-50%) scale(1.1);
+}
+
+/* ---------- قیمت سبز نئونی ---------- */
+.ghay {
+    position: absolute;
+    z-index: 2;
+    top: 335px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 7px 22px;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: #2ecc71;
+    background: rgba(0, 0, 0, 0.55);
+    border: 2px solid #2ecc71;
+    border-radius: 14px;
+    text-align: center;
+    direction: rtl;
+    white-space: nowrap;
+    text-shadow:
+        0 0 6px #2ecc71,
+        0 0 12px #27ae60;
+    box-shadow:
+        0 0 10px #2ecc71,
+        0 0 22px #27ae60,
+        inset 0 0 8px rgba(39, 174, 96, 0.35);
+    animation: neonGreen 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonGreen {
+    from {
+        border-color: #2ecc71;
+        box-shadow:
+            0 0 8px #2ecc71,
+            0 0 18px #27ae60,
+            inset 0 0 6px rgba(39, 174, 96, 0.3);
+        text-shadow:
+            0 0 6px #2ecc71,
+            0 0 12px #27ae60;
+    }
+    to {
+        border-color: #58f59e;
+        box-shadow:
+            0 0 16px #58f59e,
+            0 0 34px #2ecc71,
+            inset 0 0 12px rgba(88, 245, 158, 0.45);
+        text-shadow:
+            0 0 10px #58f59e,
+            0 0 22px #2ecc71;
+    }
+}
+
+#price-value {
+    display: inline-block;
+    font-weight: 700;
+    color: #a8ffce;
+    min-width: 30px;
+}
+
+#price-value.pop-green {
+    animation: popGreen 0.35s ease;
+}
+
+@keyframes popGreen {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- دکمه‌ها ---------- */
+.res {
+    position: absolute;
+    z-index: 2;
+    top: 425px;
+    margin-left: 335px;
+    transform: translateX(-50%);
+    width: auto;
+    height: 28px;
+    border: 2px solid red;
+    border-radius: 7px;
+    padding: 5px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    transition: transform 0.2s ease, box-shadow 0.1s ease;
+    font-size: 21px;
+    text-align: center;
+    color: black;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+}
+
+.res:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    transform: translateX(-50%) scale(1.07);
+}
+
+.res:active {
+    background: crimson;
+    transform: translateX(-50%) scale(0.9);
+}
+
+.sum {
+    position: absolute;
+    z-index: 2;
+    top: 425px;
+    margin-left: 490px;
+    transform: translateX(-50%);
+    width: auto;
+    height: 28px;
+    border: 2px solid green;
+    border-radius: 7px;
+    padding: 5px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    transition: transform 0.2s ease, box-shadow 0.1s ease;
+    font-size: 21px;
+    text-align: center;
+    color: black;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+}
+
+.sum:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    transform: translateX(-50%) scale(1.07);
+}
+
+.sum:active {
+    background: cadetblue;
+    transform: translateX(-50%) scale(0.9);
+}
+
+.error {
+    border-bottom: 3px solid red !important;
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4) !important;
+}
